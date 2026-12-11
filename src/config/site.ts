@@ -1,3 +1,4 @@
+// TODO: replace with the real production domain before launch
 const siteUrl = "https://lillysboutique.example";
 
 export const site = {
