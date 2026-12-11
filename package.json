@@ -1,0 +1,23 @@
+{
+  "name": "lillys-boutique",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.3"
+  }
+}

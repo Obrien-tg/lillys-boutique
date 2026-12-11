@@ -1,0 +1,37 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { services } from "@/data/services";
+---
+
+<BaseLayout
+  title="Services"
+  description="Explore cosmetic care, manicures, gel and acrylic nail artistry, pedicures, and personal beauty rituals at Lilly's Boutique."
+>
+  <section class="page-intro page-shell">
+    <p class="eyebrow"><span class="eyebrow-line"></span> A thoughtful collection</p>
+    <h1>Care that feels<br /><em>like your own.</em></h1>
+    <p class="page-lede">
+      Every appointment begins with a conversation. Explore the offerings below,
+      then share what you’re looking for — Lilly will help you find the right fit.
+    </p>
+  </section>
+  <section class="service-list page-shell" aria-label="Available services">
+    {services.map((service, index) => (
+      <article class="service-detail glass-card" id={service.id}>
+        <div class="detail-index">{String(index + 1).padStart(2, "0")}</div>
+        <div class="detail-copy">
+          <p class="eyebrow">{service.category}</p>
+          <h2>{service.name}</h2>
+          <p>{service.description}</p>
+          <p class="detail-note">{service.detail}</p>
+        </div>
+        <a class="button button-outline" href={`/book/?service=${service.id}`}>
+          Ask about this <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    ))}
+  </section>
+  <section class="small-note page-shell">
+    <p>Have a question before booking? <a href="/contact/" class="text-link">Get in touch with Lilly <span aria-hidden="true">↗</span></a></p>
+  </section>
+</BaseLayout>

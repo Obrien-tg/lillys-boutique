@@ -1,0 +1,65 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Gallery"
+  description="A growing collection of Lilly's Boutique nail artistry and beauty work."
+>
+  <section class="page-intro page-shell">
+    <p class="eyebrow"><span class="eyebrow-line"></span> A little inspiration</p>
+    <h1>Made with care.<br /><em>Worn with joy.</em></h1>
+    <p class="page-lede">
+      A closer look at Lilly's beauty work — considered nail designs,
+      delicate lash work, and the moments of care behind every appointment.
+    </p>
+  </section>
+  <section class="gallery-section page-shell" aria-label="Lilly's work gallery">
+    <div class="gallery-grid">
+      <figure class="gallery-tile gallery-tile-tall">
+        <img src="/images/lilly-nails.jpg" alt="Detailed black and crystal nail set" loading="lazy" />
+        <figcaption class="tile-label">Statement nail artistry</figcaption>
+      </figure>
+      <figure class="gallery-tile gallery-tile-small">
+        <img src="/images/lashes2.jpg" alt="Freshly applied lash extensions" loading="lazy" />
+        <figcaption class="tile-label">Lash extensions</figcaption>
+      </figure>
+      <figure class="gallery-tile gallery-tile-wide">
+        <img src="/images/toes2.jpg" alt="Fresh French pedicure" loading="lazy" />
+        <figcaption class="tile-label">A polished finish</figcaption>
+      </figure>
+    </div>
+    <div class="gallery-work-grid">
+      <figure class="gallery-media-card">
+        <video controls playsinline preload="metadata" poster="/images/hand-nails.jpg">
+          <source src="/videos/lilly-working-on-nails.mp4" type="video/mp4" />
+        </video>
+        <figcaption>
+          <span>Behind the detail</span>
+          <strong>Watch Lilly work</strong>
+        </figcaption>
+      </figure>
+      <figure class="gallery-media-card">
+        <video controls playsinline preload="metadata" poster="/images/lashes.jpg">
+          <source src="/videos/lilly-working-on-lashes.mp4" type="video/mp4" />
+        </video>
+        <figcaption>
+          <span>Lash appointments</span>
+          <strong>Precision at every set</strong>
+        </figcaption>
+      </figure>
+      <div class="gallery-photo-strip" aria-label="More beauty work">
+        <img src="/images/hand-nails2.jpg" alt="Black and crystal sculpted nails" loading="lazy" />
+        <img src="/images/toes5.jpg" alt="French toe polish" loading="lazy" />
+        <img src="/images/hand-nails3.jpg" alt="Glossy brown nail set" loading="lazy" />
+      </div>
+    </div>
+    <div class="gallery-note glass-card">
+      <span class="note-flower" aria-hidden="true">✿</span>
+      <div>
+        <h2>Every appointment is personal.</h2>
+        <p>Bring a favourite colour, a reference, or simply an idea. Lilly will help shape the details around you.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

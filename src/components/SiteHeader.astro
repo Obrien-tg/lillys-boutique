@@ -1,0 +1,52 @@
+---
+import { site } from "@/config/site";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/services/", label: "Services" },
+  { href: "/gallery/", label: "Gallery" },
+  { href: "/about/", label: "About Lilly" },
+  { href: "/contact/", label: "Contact" },
+];
+const currentPath = Astro.url.pathname;
+---
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-copy">
+        <span class="brand-name">{site.name}</span>
+        <span class="brand-subtitle">A little room for you</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={currentPath === link.href ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a class="nav-book-link" href="/book/">Request a visit</a>
+    </nav>
+
+    <details class="mobile-nav">
+      <summary aria-label="Open navigation menu">Menu</summary>
+      <nav aria-label="Mobile navigation">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={currentPath === link.href ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
+        <a href="/book/">Request a visit</a>
+      </nav>
+    </details>
+  </div>
+</header>

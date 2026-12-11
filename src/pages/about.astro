@@ -1,0 +1,56 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site } from "@/config/site";
+---
+
+<BaseLayout
+  title="About Lilly"
+  description="Meet Lilly T Gwanyanya and discover the thoughtful, personal approach behind Lilly's Boutique."
+>
+  <section class="page-intro page-shell">
+    <p class="eyebrow"><span class="eyebrow-line"></span> A little introduction</p>
+    <h1>Beauty begins<br /><em>with feeling cared for.</em></h1>
+    <p class="page-lede">
+      {site.owner} believes the loveliest appointments are the ones where you can
+      exhale, feel listened to, and leave feeling a little more like yourself.
+    </p>
+  </section>
+  <section class="about-story page-shell">
+    <figure class="portrait-placeholder glass-card">
+      <img src="/images/Lilly.jpg" alt="Lilly, founder of Lilly's Boutique" width="960" height="1280" />
+      <figcaption class="portrait-caption">Lilly T Gwanyanya · Cosmetic Beauty Practitioner</figcaption>
+    </figure>
+    <div class="about-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> A personal touch</p>
+      <h2>Welcome to my<br /><em>little corner of care.</em></h2>
+      <p>
+        Lilly's Boutique is a space shaped around the small things that make
+        care feel personal: a warm welcome, a thoughtful conversation, and
+        attention to the details that matter to you.
+      </p>
+      <p>
+        Whether you come for nail artistry, a restorative pedicure, or simply
+        the pleasure of setting aside a moment, you’ll always be met with
+        kindness and care.
+      </p>
+      <p class="about-signoff">With care, <span>Lilly</span></p>
+    </div>
+  </section>
+  <section class="about-values page-shell">
+    <article class="value-card glass-card">
+      <span aria-hidden="true">01</span>
+      <h3>Listen first</h3>
+      <p>Your comfort, preferences, and ideas are always part of the conversation.</p>
+    </article>
+    <article class="value-card glass-card">
+      <span aria-hidden="true">02</span>
+      <h3>Take our time</h3>
+      <p>Good care is never hurried. Every detail deserves a little attention.</p>
+    </article>
+    <article class="value-card glass-card">
+      <span aria-hidden="true">03</span>
+      <h3>Make it yours</h3>
+      <p>There is no single way to feel beautiful. Your visit should feel like you.</p>
+    </article>
+  </section>
+</BaseLayout>

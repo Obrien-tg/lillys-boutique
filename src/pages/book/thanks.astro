@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Thank you"
+  description="Your appointment request has been sent to Lilly's Boutique."
+  noindex={true}
+>
+  <section class="thanks-page page-shell">
+    <div class="thanks-card glass-card">
+      <span class="thanks-flower" aria-hidden="true">✿</span>
+      <p class="eyebrow">A little note received</p>
+      <h1>Thank you for<br /><em>getting in touch.</em></h1>
+      <p>Your appointment request has been sent. Lilly will be in touch to confirm a time and talk through the details with you.</p>
+      <a class="button button-primary" href="/">Return to the boutique <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
