@@ -12,9 +12,18 @@ const year = new Date().getFullYear();
     <nav class="footer-links" aria-label="Footer navigation">
       <a href="/services/">Services</a>
       <a href="/gallery/">Gallery</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
       <a href="/book/">Appointments</a>
       {contact.whatsappUrl && <a href={contact.whatsappUrl}>WhatsApp</a>}
       {contact.email && <a href={`mailto:${contact.email}`}>Email Lilly</a>}
+      {contact.phone && <a href={`tel:${contact.phone}`}>Call Lilly</a>}
+      <a
+        href={site.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Follow Lilly's Boutique on Instagram"
+      >Instagram</a>
     </nav>
     <p class="footer-note">© {year} {site.owner}. Built with care by Obrien TG.</p>
   </div>
