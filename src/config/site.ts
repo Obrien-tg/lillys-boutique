@@ -32,6 +32,11 @@ export const site = {
   },
 };
 
+export const privateBooking = {
+  // PRIVATE: used only behind the /book/ form. Never render this value in public UI or metadata.
+  whatsappNumberE164: "+27656502954",
+};
+
 export const services: Service[] = [
   {
     id: "cosmetic-care",
@@ -117,34 +122,14 @@ function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-function normalizeWhatsAppNumber(value: string): string | undefined {
-  const compact = value.trim().replace(/[\s()-]/g, "");
-  if (!/^\+?[1-9]\d{7,14}$/.test(compact)) return undefined;
-  return compact.replace(/^\+/, "");
-}
-
 const email = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() ?? "";
-const whatsappNumber = normalizeWhatsAppNumber(
-  import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? "",
-);
-const phoneNumber = normalizeWhatsAppNumber(
-  import.meta.env.PUBLIC_PHONE_NUMBER ?? "",
-);
 
 export const contact = {
   // TODO: publish only email, phone, address, hours, and socials confirmed by the owner.
-  whatsappUrl:
-    import.meta.env.PUBLIC_WHATSAPP_ENABLED === "true" && whatsappNumber
-      ? `https://wa.me/${whatsappNumber}`
-      : undefined,
   email:
     import.meta.env.PUBLIC_CONTACT_EMAIL_ENABLED === "true" &&
     isValidEmail(email)
       ? email
-      : undefined,
-  phone:
-    import.meta.env.PUBLIC_PHONE_ENABLED === "true" && phoneNumber
-      ? `+${phoneNumber}`
       : undefined,
   location: import.meta.env.PUBLIC_LOCATION_LABEL?.trim() || undefined,
   // TODO: replace with confirmed opening hours when provided.

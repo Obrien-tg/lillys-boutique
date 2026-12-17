@@ -30,13 +30,13 @@ import { services } from "@/data/services";
         <span>Please try again, or use one of the contact options listed on the contact page.</span>
       </div>
       <form
-        name="appointment-request"
+        name="booking"
         method="POST"
-        action="/book/thanks/"
+        action="/thank-you/"
         data-netlify="true"
         netlify-honeypot="bot-field"
       >
-        <input type="hidden" name="form-name" value="appointment-request" />
+        <input type="hidden" name="form-name" value="booking" />
         <p class="honeypot" aria-hidden="true">
           <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
         </p>
@@ -47,20 +47,27 @@ import { services } from "@/data/services";
         <div class="form-grid">
           <div class="form-field">
             <label for="name">Your name <span aria-hidden="true">*</span></label>
-            <input id="name" name="name" type="text" autocomplete="name" required />
+            <input id="name" name="full-name" type="text" autocomplete="name" aria-describedby="booking-name-error booking-required-hint" required />
+            <span id="booking-name-error" class="field-error" role="alert" hidden>Please enter your full name.</span>
           </div>
           <div class="form-field">
-            <label for="contact">Best way to reach you <span aria-hidden="true">*</span></label>
-            <input id="contact" name="contact" type="text" autocomplete="email" placeholder="Email or phone number" required />
+            <label for="email">Email address <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="booking-email-error booking-required-hint" required />
+            <span id="booking-email-error" class="field-error" role="alert" hidden>Please enter a valid email address.</span>
           </div>
           <div class="form-field">
-            <label for="service">What are you interested in?</label>
-            <select id="service" name="service">
-              <option value="">I’m open to suggestions</option>
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="form-field">
+            <label for="service">Preferred service <span aria-hidden="true">*</span></label>
+            <select id="service" name="preferred-service" aria-describedby="booking-service-error" required>
+              <option value="open">I’m open to suggestions</option>
               {services.map((service) => (
                 <option value={service.id}>{service.name}</option>
               ))}
             </select>
+            <span id="booking-service-error" class="field-error" role="alert" hidden>Please choose a preferred service.</span>
           </div>
           <div class="form-field">
             <label for="date">Preferred date</label>
@@ -79,21 +86,36 @@ import { services } from "@/data/services";
             <label for="notes">Anything you’d like Lilly to know?</label>
             <textarea id="notes" name="notes" rows="4" placeholder="A colour you love, a question, or anything else on your mind…"></textarea>
           </div>
+          <div class="form-field form-field-full">
+            <label class="consent-label">
+              <input name="consent" type="checkbox" aria-describedby="booking-consent-error" required />
+              <span>I agree that Lilly may use these details to respond to my request. <span aria-hidden="true">*</span></span>
+            </label>
+            <span id="booking-consent-error" class="field-error" role="alert" hidden>Please agree before sending your request.</span>
+          </div>
         </div>
+        <p id="booking-required-hint" class="form-privacy">Fields marked with * are required.</p>
         <button class="button button-primary form-submit" type="submit">
           Send appointment request <span aria-hidden="true">↗</span>
         </button>
         <p class="form-privacy">Your details are only used to respond to this appointment request.</p>
         <p class="form-privacy">Having trouble with the form? <a class="text-link" href="/contact/">See Lilly’s contact options <span aria-hidden="true">↗</span></a>.</p>
+        <div class="whatsapp-fallback" role="status" data-whatsapp-fallback hidden>
+          <p>Your browser blocked the WhatsApp window.</p>
+          <a class="button button-outline" data-whatsapp-fallback-link target="_blank" rel="noopener noreferrer">
+            Open WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </form>
     </div>
   </section>
 </BaseLayout>
 
 <script>
+  import { privateBooking } from "../config/site";
+
   const serviceSelect = document.querySelector<HTMLSelectElement>("#service");
   const requestedService = new URLSearchParams(window.location.search).get("service");
-  const submitError = document.querySelector<HTMLElement>("[data-submit-error]");
 
   if (
     serviceSelect &&
@@ -103,7 +125,93 @@ import { services } from "@/data/services";
     serviceSelect.value = requestedService;
   }
 
-  if (submitError && new URLSearchParams(window.location.search).get("error") === "true") {
-    submitError.hidden = false;
+  const form = document.querySelector<HTMLFormElement>('form[name="booking"]');
+  const fallback = document.querySelector<HTMLElement>("[data-whatsapp-fallback]");
+  const fallbackLink = document.querySelector<HTMLAnchorElement>("[data-whatsapp-fallback-link]");
+
+  const setFieldError = (input: HTMLInputElement | HTMLSelectElement, errorId: string, invalid: boolean) => {
+    const error = document.getElementById(errorId);
+    input.setAttribute("aria-invalid", invalid ? "true" : "false");
+    if (error) error.hidden = !invalid;
+  };
+
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+      const botField = String(formData.get("bot-field") ?? "").trim();
+      if (botField) return;
+
+      const fullNameInput = form.querySelector<HTMLInputElement>("#name");
+      const emailInput = form.querySelector<HTMLInputElement>("#email");
+      const consentInput = form.querySelector<HTMLInputElement>('input[name="consent"]');
+
+      const fullName = String(formData.get("full-name") ?? "").trim();
+      const email = String(formData.get("email") ?? "").trim();
+      const serviceInput = form.querySelector<HTMLSelectElement>("#service");
+      const consentChecked = consentInput?.checked ?? false;
+
+      if (fullNameInput) setFieldError(fullNameInput, "booking-name-error", fullName.length < 2);
+      if (emailInput) setFieldError(emailInput, "booking-email-error", !emailInput.validity.valid);
+      if (serviceInput) setFieldError(serviceInput, "booking-service-error", !serviceInput.value);
+      if (consentInput) setFieldError(consentInput, "booking-consent-error", !consentChecked);
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const phone = String(formData.get("phone") ?? "").trim();
+      const preferredDate = String(formData.get("preferred-date") ?? "").trim();
+      const preferredTime = String(formData.get("preferred-time") ?? "").trim();
+      const notes = String(formData.get("notes") ?? "").trim();
+      const selectedService = serviceInput?.selectedOptions[0]?.textContent?.trim() || "Open to suggestions";
+
+      const messageLines = [
+        "Hi Lilly's Boutique, I'd like to request an appointment.",
+        "",
+        `Name: ${fullName}`,
+        `Email: ${email}`,
+      ];
+      if (phone) messageLines.push(`Phone: ${phone}`);
+      messageLines.push(`Service: ${selectedService}`);
+      if (preferredDate) messageLines.push(`Preferred date: ${preferredDate}`);
+      if (preferredTime) messageLines.push(`Preferred time: ${preferredTime}`);
+      if (notes) messageLines.push(`Notes: ${notes}`);
+      messageLines.push("", "Please confirm availability. Thank you!");
+
+      const message = messageLines.join("\n");
+      // The private destination is not public UI, metadata, or a rendered link.
+      // In static client-side JS it remains technically visible in devtools/source.
+      // True concealment requires a Netlify Function.
+      const waUrl =
+        "https://wa.me/" +
+        privateBooking.whatsappNumberE164.replace(/\D/g, "") +
+        "?text=" +
+        encodeURIComponent(message);
+
+      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        if (fallbackLink) {
+          fallbackLink.href = waUrl;
+          fallbackLink.addEventListener("click", () => {
+            window.location.href = "/thank-you/";
+          }, { once: true });
+        }
+        if (fallback) fallback.hidden = false;
+      } else {
+        window.location.href = "/thank-you/";
+      }
+
+      const netlifyBody = new URLSearchParams();
+      formData.forEach((value, key) => netlifyBody.append(key, String(value)));
+      netlifyBody.set("form-name", "booking");
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: netlifyBody.toString(),
+      }).catch((error) => console.error("Could not save the booking form submission.", error));
+    });
   }
 </script>
