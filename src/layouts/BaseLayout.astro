@@ -35,5 +35,33 @@ const { title, description, canonical, noindex } = Astro.props;
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      document.documentElement.classList.add("js");
+
+      const revealTargets = document.querySelectorAll(
+        ".page-intro, .hero, .welcome-section, .services-preview, .home-cta, " +
+        ".about-story, .certificate-section, .about-values, .gallery-section, " +
+        ".contact-grid, .contact-form-section, .booking-layout, .thanks-page, " +
+        ".service-card, .value-card, .gallery-tile, .gallery-media-card, " +
+        ".cta-panel, .booking-form-wrap, .certificate-frame",
+      );
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        revealTargets.forEach((target) => target.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -5% 0px" },
+        );
+        revealTargets.forEach((target) => observer.observe(target));
+      }
+    </script>
   </body>
 </html>
