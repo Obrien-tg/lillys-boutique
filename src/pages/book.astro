@@ -136,6 +136,23 @@ import { services } from "@/data/services";
   };
 
   if (form) {
+    const filledControls = form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+      "input:not([type='checkbox']):not([name='bot-field']), select, textarea",
+    );
+
+    const updateFilledState = (control: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+      const hasValue = control instanceof HTMLSelectElement
+        ? control.value !== ""
+        : control.value.trim() !== "";
+      control.classList.toggle("is-filled", hasValue);
+    };
+
+    filledControls.forEach((control) => {
+      updateFilledState(control);
+      control.addEventListener("input", () => updateFilledState(control));
+      control.addEventListener("change", () => updateFilledState(control));
+    });
+
     form.addEventListener("submit", (event) => {
       event.preventDefault();
 
